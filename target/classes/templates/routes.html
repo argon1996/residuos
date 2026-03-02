@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section>
+    <div class="routes-grid">
+        <div class="routes-card" th:each="p : ${points}">
+            <div class="routes-header">
+                <div>
+                    <h3 th:text="${p.name}">Punto autorizado</h3>
+                    <p class="muted" th:text="${p.address}">Direccion</p>
+                </div>
+                <a class="ghost" th:if="${#authorization.expression('hasRole(''ADMIN'')')}" th:href="@{'/admin/points/' + ${p.id} + '/edit'}">Editar</a>
+            </div>
+            <div class="routes-body">
+                <div>
+                    <div class="routes-label">Ruta sugerida</div>
+                    <p th:text="${p.routeInfo}">Ruta</p>
+                </div>
+                <div>
+                    <div class="routes-label">Horario</div>
+                    <p th:text="${p.scheduleInfo}">Horario</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</html>

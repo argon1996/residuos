@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section>
+    <div class="table-card">
+        <h2 class="form-title">Mis reportes</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titulo</th>
+                <th>Ubicacion</th>
+                <th>Fecha</th>
+                <th>Foto</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reports}">
+                <td th:text="${r.id}">1</td>
+                <td th:text="${r.title}">Titulo</td>
+                <td th:text="${r.location}">Ubicacion</td>
+                <td th:text="${#temporals.format(r.createdAt, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                <td>
+                    <a th:if="${r.photo != null}" th:href="@{'/reports/' + ${r.id} + '/image'}" target="_blank">Ver</a>
+                    <span th:if="${r.photo == null}" class="muted">Sin foto</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</html>

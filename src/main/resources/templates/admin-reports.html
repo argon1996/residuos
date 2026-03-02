@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section>
+    <div class="table-card">
+        <h2 class="form-title">Reportes ciudadanos</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titulo</th>
+                <th>Ubicacion</th>
+                <th>Fecha</th>
+                <th>Foto</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${reports}">
+                <td th:text="${r.id}">1</td>
+                <td th:text="${r.title}">Titulo</td>
+                <td th:text="${r.location}">Ubicacion</td>
+                <td th:text="${#temporals.format(r.createdAt, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                <td>
+                    <a th:if="${r.photo != null}" th:href="@{'/reports/' + ${r.id} + '/image'}" target="_blank">Ver</a>
+                    <span th:if="${r.photo == null}" class="muted">Sin foto</span>
+                </td>
+                <td>
+                    <form th:action="@{'/admin/reports/' + ${r.id} + '/delete'}" method="post" onsubmit="return confirm('Eliminar reporte?');">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button class="danger" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</html>

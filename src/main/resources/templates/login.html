@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingresar - Residuos Bogota</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body class="auth-body">
+<div class="auth-atmosphere"></div>
+<div class="auth-shell">
+    <div class="auth-card">
+    <div class="logo-block">
+        <div class="logo-badge">
+            <svg class="logo-truck" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+                <radialGradient id="badgeGlow" cx="30%" cy="25%" r="70%">
+                    <stop offset="0" stop-color="#a7efb6"></stop>
+                    <stop offset="1" stop-color="#2f6f39"></stop>
+                </radialGradient>
+                <linearGradient id="truckFill" x1="0" x2="1">
+                    <stop offset="0" stop-color="#ffffff"></stop>
+                    <stop offset="1" stop-color="#e8f6ef"></stop>
+                </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="86" fill="url(#badgeGlow)"></circle>
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#d9f2df" stroke-width="4"></circle>
+            <rect x="48" y="108" width="72" height="24" rx="8" fill="url(#truckFill)"></rect>
+            <rect x="122" y="114" width="30" height="18" rx="5" fill="url(#truckFill)"></rect>
+            <rect x="130" y="94" width="28" height="20" rx="6" fill="url(#truckFill)"></rect>
+            <rect x="136" y="98" width="12" height="10" rx="2" fill="#b7e3c3"></rect>
+            <circle cx="66" cy="144" r="10" fill="#1f4d2b"></circle>
+            <circle cx="132" cy="144" r="10" fill="#1f4d2b"></circle>
+            <circle cx="66" cy="144" r="5" fill="#ffffff"></circle>
+            <circle cx="132" cy="144" r="5" fill="#ffffff"></circle>
+            <path d="M84 68c10-16 28-16 36 2-18 6-30 6-36-2z" fill="#d9f2df"></path>
+            <path d="M96 56c8-12 22-8 24 6" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"></path>
+            <path d="M90 120c6-16 22-22 38-18-14 12-24 18-38 18z" fill="#2f6f39"></path>
+            </svg>
+        </div>
+        <div class="logo-text">EcoEscombros</div>
+    </div>
+    <div class="auth-head">
+        <div class="auth-kicker">Bienvenido a Bogota limpia</div>
+        <p>Ingresa para reportar residuos y consultar puntos autorizados.</p>
+    </div>
+    <form method="post" th:action="@{/login}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <div class="field">
+                <label>Usuario</label>
+                <div class="input-group">
+                    <span class="input-icon user">U</span>
+                    <input type="text" name="username" placeholder="Usuario" required>
+                </div>
+            </div>
+            <div class="field">
+                <label>Contrasena</label>
+                <div class="input-group">
+                    <span class="input-icon pass">C</span>
+                    <input type="password" name="password" placeholder="****" required>
+                </div>
+            </div>
+            <button type="submit" class="primary">Ingresar</button>
+            <div class="help-text">Admin: admin/admin123 - Usuario: usuario/user123</div>
+            <div th:if="${param.error}" class="error">Credenciales incorrectas</div>
+            <div th:if="${param.logout}" class="info">Sesion cerrada</div>
+        </form>
+    </div>
+    <aside class="auth-side">
+        <div class="auth-side-card">
+            <div class="leaf-badge">Eco</div>
+            <h3>Protegemos Bogota</h3>
+            <p>Reporta escombros y residuos ilegales para mantener la ciudad limpia y segura.</p>
+        </div>
+        <div class="auth-side-card">
+            <h4>Buenas practicas</h4>
+            <ul>
+                <li>Separa residuos en casa.</li>
+                <li>Usa puntos autorizados.</li>
+                <li>Evita botar escombros.</li>
+            </ul>
+        </div>
+        <div class="auth-side-card">
+            <h4>Impacto positivo</h4>
+            <p>Cada reporte ayuda a cuidar parques, rios y barrios.</p>
+        </div>
+    </aside>
+</div>
+</body>
+</html>

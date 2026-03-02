@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section class="home">
+    <div class="home-hero">
+        <div class="home-text">
+            <h2>Gestion de residuos en Bogota</h2>
+            <p>Esta plataforma ayuda a identificar puntos autorizados y reportar escombros. Cuidar la ciudad empieza con informacion clara y reportes responsables.</p>
+            <div class="home-actions">
+                <a class="primary" th:href="@{/points}">Ver puntos autorizados</a>
+                <a class="ghost" th:href="@{/reports/new}">Reportar a la Policia Nacional</a>
+            </div>
+            <div class="home-note">Recuerda separar, reducir y reciclar. Tu reporte llega al administrador.</div>
+        </div>
+        <div class="home-visual">
+            <div class="home-card">
+                <svg class="home-illustration" viewBox="0 0 120 90" aria-hidden="true">
+                    <rect x="10" y="24" width="90" height="50" rx="12" fill="#d9ede1"></rect>
+                    <path d="M30 30c8-12 22-12 30 0" stroke="#3f8a46" stroke-width="6" fill="none" stroke-linecap="round"></path>
+                    <circle cx="40" cy="60" r="10" fill="#3f8a46"></circle>
+                    <circle cx="70" cy="60" r="10" fill="#2f6f39"></circle>
+                    <rect x="28" y="68" width="44" height="6" rx="3" fill="#2f6f39"></rect>
+                </svg>
+                <div>
+                    <h4>Residuos domiciliarios</h4>
+                    <p>Organiza bolsas y evita puntos ilegales.</p>
+                </div>
+            </div>
+            <div class="home-card">
+                <svg class="home-illustration" viewBox="0 0 120 90" aria-hidden="true">
+                    <rect x="12" y="50" width="30" height="20" rx="4" fill="#a8cfae"></rect>
+                    <rect x="44" y="38" width="34" height="32" rx="4" fill="#7bb28a"></rect>
+                    <rect x="80" y="46" width="26" height="24" rx="4" fill="#5a9b6f"></rect>
+                    <rect x="22" y="28" width="50" height="10" rx="5" fill="#2f6f39"></rect>
+                </svg>
+                <div>
+                    <h4>Escombros</h4>
+                    <p>Reporta construccion informal y residuos voluminosos.</p>
+                </div>
+            </div>
+            <div class="home-card">
+                <svg class="home-illustration" viewBox="0 0 120 90" aria-hidden="true">
+                    <circle cx="60" cy="45" r="26" fill="#d9ede1"></circle>
+                    <path d="M60 22l10 14h-8l6 10" stroke="#2f6f39" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M38 50l14-10v8l10-6" stroke="#3f8a46" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M52 66l-6-16h8l-6-10" stroke="#4fa556" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <div>
+                    <h4>Reciclaje</h4>
+                    <p>Conoce las rutas y horarios cercanos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-info">
+        <div class="info-card">
+            <h3>Que puedes hacer</h3>
+            <ul>
+                <li>Consultar puntos verdes con mapas reales.</li>
+                <li>Reportar fotos de escombros y residuos ilegales.</li>
+                <li>Acceder a administracion si eres autoridad.</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>Consejos rapidos</h3>
+            <ul>
+                <li>No dejes escombros en parques o quebradas.</li>
+                <li>Usa puntos autorizados para residuos especiales.</li>
+                <li>Documenta con foto y ubicacion exacta.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+</html>

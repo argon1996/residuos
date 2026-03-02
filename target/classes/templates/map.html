@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section>
+    <div class="stats" th:if="${pageTitle == 'Dashboard'}">
+        <div class="stat-card stat-blue">
+            <div class="stat-label">Reportes activos</div>
+            <div class="stat-value" th:text="${activeCount}">0</div>
+        </div>
+        <div class="stat-card stat-slate">
+            <div class="stat-label">En revision</div>
+            <div class="stat-value" th:text="${reviewCount}">0</div>
+        </div>
+        <div class="stat-card stat-green">
+            <div class="stat-label">Resueltos</div>
+            <div class="stat-value" th:text="${resolvedCount}">0</div>
+        </div>
+    </div>
+
+    <div class="map-grid">
+        <div class="map-card">
+            <div class="map-actions" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+                <a class="primary" th:href="@{/admin/points}">Agregar punto autorizado</a>
+            </div>
+            <div id="map"></div>
+        </div>
+        <div class="list-card">
+            <h3>Puntos autorizados para recoleccion de residuos</h3>
+            <div class="list-items">
+                <div class="point" th:each="p : ${points}">
+                    <div class="point-title" th:text="${p.name}">Nombre</div>
+                    <div class="point-sub" th:text="${p.address}">Direccion</div>
+                    <div class="point-note" th:text="${p.scheduleInfo}">Horario</div>
+                    <div class="point-note" th:text="${p.routeInfo}">Ruta</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        window.pointsData = /*[[${pointsPayload}]]*/ [];
+    </script>
+
+</section>
+</html>

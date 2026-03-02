@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section class="two-col">
+    <div class="form-card">
+        <h2 class="form-title">Reportar a la Policia Nacional</h2>
+        <form th:action="@{/reports}" method="post" enctype="multipart/form-data" th:object="${reportForm}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <label>Titulo
+                <input type="text" th:field="*{title}" placeholder="Escombros en parque" required>
+                <span class="error" th:errors="*{title}"></span>
+            </label>
+            <label>Descripcion
+                <textarea th:field="*{description}" rows="4" placeholder="Cantidad, tipo de residuos..." required></textarea>
+                <span class="error" th:errors="*{description}"></span>
+            </label>
+            <label>Ubicacion
+                <input type="text" th:field="*{location}" placeholder="Calle 68 con 30" required>
+                <span class="error" th:errors="*{location}"></span>
+            </label>
+            <label>Foto (opcional)
+                <input type="file" th:field="*{photo}" accept="image/*">
+            </label>
+            <div class="actions">
+                <button class="primary" type="submit">Enviar reporte</button>
+            </div>
+        </form>
+    </div>
+    <aside class="aside-card">
+        <h3>Que puedes reportar?</h3>
+        <ul class="clean-list">
+            <li>Escombros en via publica</li>
+            <li>Residuos peligrosos mal dispuestos</li>
+            <li>Descargas ilegales en parques o quebradas</li>
+        </ul>
+        <p class="muted">Los reportes seran revisados por el administrador y reenviados a la Policia Nacional.</p>
+    </aside>
+</section>
+</html>
